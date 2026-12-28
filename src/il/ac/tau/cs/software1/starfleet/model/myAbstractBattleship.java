@@ -18,20 +18,26 @@ public abstract class myAbstractBattleship extends myAbstractSpaceship {
 
     @Override
     public int getFirePower() {
-        int sum =0;
-        for(Weapon wepon:weapons){
-        sum+=wepon.getFirePower();
+        int sum = 0;
+        for (Weapon wepon : weapons) {
+            sum += wepon.getFirePower();
 
         }
-		return  sum+ super.getFirePower();
-	}
+        return sum + super.getFirePower();
+    }
 
-    protected int getWeaponsMaintenanceCost(){
-         int sum =0;
-        for(Weapon weapon:weapons){
-        sum+=weapon.getAnnualMaintenanceCost();
+    protected int getWeaponsMaintenanceCost() {
+        int sum = 0;
+        for (Weapon weapon : weapons) {
+            sum += weapon.getAnnualMaintenanceCost();
         }
         return sum;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString()
+                + "\n\tWeaponArray=" + weapons;
     }
 
 }
