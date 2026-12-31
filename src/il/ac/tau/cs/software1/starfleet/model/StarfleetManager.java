@@ -3,6 +3,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,7 +20,7 @@ public class StarfleetManager {
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear(Collection<Spaceship> fleet) {
 		List<Spaceship> ships = new ArrayList<>(fleet);
 		Collections.sort(ships, new myShipComparator());
-	
+
 		List<String> descriptions = new ArrayList<>();
 		for (Spaceship ship : ships) {
 			descriptions.add(ship.toString());
@@ -32,9 +33,19 @@ public class StarfleetManager {
 	 * number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		
+		Map<String, Integer> count = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			String nameString = ship.getClass().getSimpleName();
+			if (count.containsKey(nameString)) {
+				count.put(nameString, count.get(nameString) + 1);
+			} else {
+				count.put(nameString, 1);
+			}
+			
+		}
 
+		return count;
 	}
 
 	/**
