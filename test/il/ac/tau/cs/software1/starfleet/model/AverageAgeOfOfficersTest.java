@@ -39,8 +39,8 @@ class AverageAgeOfOfficersTest {
         fleet.add(shipWithCrew("USS Lantree",
                 new Officer("Dana", 35, 9, OfficerRank.Commander),
                 new Officer("Yael", 29, 4, OfficerRank.Lieutenant),
-                new CrewWoman(60, 30, "Shir"),      // not an officer
-                new Cylon("Six", 5, 2, 6)));        // not an officer
+                new CrewWoman(60, 30, "Shir"), // not an officer
+                new Cylon("Six", 5, 2, 6))); // not an officer
         fleet.add(shipWithCrew("USS Arava",
                 new Officer("Maya", 52, 30, OfficerRank.Admiral),
                 new Officer("Hila", 28, 5, OfficerRank.Lieutenant)));
@@ -49,10 +49,18 @@ class AverageAgeOfOfficersTest {
         assertEquals(36.0f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 
-    // TODO (Question 10): replace this test with a test of your own, which fails because of
-    // the bug. Give it a name that says what it checks. You may add more than one test.
+    // TODO (Question 10): replace this test with a test of your own, which fails
+    // because of
+    // the bug. Give it a name that says what it checks. You may add more than one
+    // test.
     @Test
-    void q10_myTest() {
-        fail("Question 10: write a test that catches the bug of getAverageAgeOfFleetOfficers");
+    void q10_averageAgeThatIsNotAWholeNumber() {
+        List<Spaceship> fleet = new ArrayList<>();
+        fleet.add(shipWithCrew("USS Lantree",
+                new Officer("Dana", 30, 9, OfficerRank.Commander),
+                new Officer("Yael", 31, 4, OfficerRank.Lieutenant)));
+
+        // (30 + 31) / 2
+        assertEquals(30.5f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 }

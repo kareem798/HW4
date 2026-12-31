@@ -3,6 +3,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -118,9 +119,22 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		Map<Officer, Spaceship> result = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			Officer highest = null;
+			for (CrewMember member : ship.getCrewMembers()) {
+				if (member instanceof Officer) {
+					Officer officer = (Officer) member;
+					if (highest == null || officer.getRank().compareTo(highest.getRank()) > 0) {
+						highest = officer;
+					}
+				}
+			}
+			if (highest != null) {
+				result.put(highest, ship);
+			}
+		}
+		return result;
 	}
 
 	/*
@@ -133,8 +147,27 @@ public class StarfleetManager {
 	 * has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> counts = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			for (CrewMember member : ship.getCrewMembers()) {
+				if (member instanceof Officer) {
+					OfficerRank rank = ((Officer) member).getRank();
+					counts.put(rank, counts.getOrDefault(rank, 0) + 1);
+				}
+			}
+		}
+
+		List<Map.Entry<OfficerRank, Integer>> entries = new ArrayList<>(counts.entrySet());
+		Collections.sort(entries, new Comparator<Map.Entry<OfficerRank, Integer>>() {
+			@Override
+			public int compare(Map.Entry<OfficerRank, Integer> a, Map.Entry<OfficerRank, Integer> b) {
+				if (!a.getValue().equals(b.getValue())) {
+					return a.getValue().compareTo(b.getValue());
+				}
+				return a.getKey().compareTo(b.getKey());
+			}
+		});
+		return entries;
 	}
 
 }
