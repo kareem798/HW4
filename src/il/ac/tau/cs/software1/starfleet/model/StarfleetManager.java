@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -33,7 +34,7 @@ public class StarfleetManager {
 	 * number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		
+
 		Map<String, Integer> count = new HashMap<>();
 		for (Spaceship ship : fleet) {
 			String nameString = ship.getClass().getSimpleName();
@@ -42,7 +43,7 @@ public class StarfleetManager {
 			} else {
 				count.put(nameString, 1);
 			}
-			
+
 		}
 
 		return count;
@@ -52,10 +53,13 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of
 	 * maintenance costs of all the fleet's ships)
 	 */
-	public static int getTotalMaintenanceCost(Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
 
+	public static int getTotalMaintenanceCost(Collection<Spaceship> fleet) {
+		int totalCost = 0;
+		for (Spaceship ship : fleet) {
+			totalCost += ship.getAnnualMaintenanceCost();
+		}
+		return totalCost;
 	}
 
 	/**
@@ -63,9 +67,16 @@ public class StarfleetManager {
 	 * any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
-
+		Set<String> names = new HashSet<>();
+		for (Spaceship ship : fleet) {
+			if (ship instanceof myAbstractBattleship) {
+				myAbstractBattleship battleship = (myAbstractBattleship) ship;
+				for (Weapon weapon : battleship.getWeapon()) {
+					names.add(weapon.getName());
+				}
+			}
+		}
+		return names;
 	}
 
 	/*
